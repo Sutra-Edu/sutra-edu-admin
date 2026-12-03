@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import {
   Activity, Bell, BookOpen, ClipboardCheck, Cloud, Cpu, CreditCard, FileText, FolderOpen, Gamepad2, LifeBuoy, ListTodo, Medal, PenLine, Radio, Rocket, Scale, Settings2, Sparkles, GraduationCap, KeyRound, LayoutDashboard, Library, ListChecks, LogOut, Menu,
-  ShieldCheck, ShieldOff, Upload, UserCog, Users, X,
+  Clapperboard, ListTree, ShieldCheck, ShieldOff, Target, Upload, UserCog, Users, X,
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { hasAny, P } from "@/lib/permissions";
@@ -34,6 +34,9 @@ const NAV: { title: string; items: NavItem[] }[] = [
       { name: "Upload Book", href: "/dashboard/books/upload", icon: Upload, permission: [P.UPLOAD_BOOKS] },
       { name: "Books", href: "/dashboard/books", icon: Library, permission: [P.VIEW_BOOKS] },
       { name: "Curriculum", href: "/dashboard/curriculum", icon: BookOpen, permission: [P.VIEW_CURRICULUM] },
+      { name: "Chapters & Videos", href: "/dashboard/syllabus", icon: Clapperboard, permission: [P.VIEW_CURRICULUM] },
+      { name: "AI Syllabus Drafts", href: "/dashboard/syllabus-drafts", icon: ListTree, permission: [P.VIEW_CURRICULUM] },
+      { name: "Signup Goals", href: "/dashboard/goals", icon: Target, permission: [P.VIEW_CURRICULUM] },
       { name: "Processing Jobs", href: "/dashboard/jobs", icon: ListChecks, permission: [P.VIEW_JOBS] },
       { name: "Tests & Assessments", href: "/dashboard/assessments", icon: ListTodo, permission: [P.MANAGE_ASSESSMENTS] },
       { name: "Study Materials", href: "/dashboard/materials", icon: FolderOpen, permission: [P.MANAGE_CONTENT_SETTINGS, P.MANAGE_BOOKS] },

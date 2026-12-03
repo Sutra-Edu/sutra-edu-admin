@@ -174,7 +174,11 @@ function Syllabi() {
               <Td className="font-medium">{o.board.name}</Td>
               <Td>{o.class.name}</Td>
               <Td>{o.subject.name}</Td>
-              <Td>{o._count?.chapters ?? 0}</Td>
+              <Td>
+                <Link href={`/dashboard/syllabus?offeringId=${o.id}`} className="font-medium text-indigo-600 hover:underline">
+                  {o._count?.chapters ?? 0} · edit
+                </Link>
+              </Td>
               <Td>{o.requiresBookSelection ? <Badge color="amber">yes</Badge> : <span className="text-slate-400">no</span>}</Td>
               <Td>
                 <Select
